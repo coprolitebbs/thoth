@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 ARHeOS by Dmitry H
+ * Copyright (C) 2012-2026 SEFETOS by Dmitry H
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,7 +30,8 @@
 #define TP_STDOUT  1
 
 
-typedef enum {
+typedef enum
+{
     TK_ESC = 0,
     TK_ENTER,
     TK_BACKSPACE,
@@ -41,13 +42,15 @@ typedef enum {
     TK_F7, TK_F8, TK_F9, TK_F10, TK_F11, TK_F12,
 } thoth_key_t;
 
-typedef enum {
+typedef enum
+{
     EV_NONE = 0,
     EV_CHAR,
     EV_KEY,
 } thoth_event_kind_t;
 
-typedef struct {
+typedef struct
+{
     thoth_event_kind_t kind;
     uint32_t           cp;      //EV_CHAR: unicode codepoint
     thoth_key_t        key;     //EV_KEY
@@ -73,17 +76,17 @@ void tp_geometry(uint32_t *cols, uint32_t *rows, uint32_t *cw, uint32_t *ch);
 bool          tp_kbhit(void);
 thoth_event_t tp_read_event(void);
 
-//Периодический опрос: на ARHeOS проверяет смену раскладки, на POSIX — не обрабатывается
+//Периодический опрос: на SEFETOS проверяет смену раскладки, на POSIX — не обрабатывается
 void tp_poll_locale(void);
 
 uint32_t tp_ticks(void);   //100 Гц тики на обеих платформах
 void     tp_yield(void);
 void     tp_exit(void);
 
-// true — если терминал изменил размер; флаг сбрасывается при чтении. На ARHeOS всегда false
+// true — если терминал изменил размер; флаг сбрасывается при чтении. На SEFETOS всегда false
 bool tp_resized(void);
 
-//Буфер обмена (Сессионный, для каждого TTY в ARHeOS; Или для локального процесса в POSIX)
+//Буфер обмена (Сессионный, для каждого TTY в SEFETOS; Или для локального процесса в POSIX)
 int      tp_clipboard_set(const void *buf, uint32_t size);
 uint32_t tp_clipboard_size(void);
 int      tp_clipboard_get(void *buf, uint32_t max);

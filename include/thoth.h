@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 ARHeOS by Dmitry H
+ * Copyright (C) 2012-2026 SEFETOS by Dmitry H
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,16 @@
 #define THOTH_H
 
 /*
- * Для сборки под ARHeOS — РАСКОММЕНТИРУЙТЕ строку ниже
+ * Для сборки под SEFETOS — РАСКОММЕНТИРУЙТЕ строку ниже
  * Для сборки под Linux/macOS — ОСТАВЬТЕ закомментированной
  *
  * Платформенный слой выбирается сборкой:
- *   ARHeOS: build.sh компилирует platform_arheos.c
+ *   SEFETOS: build.sh компилирует platform_sefetos.c
  *   POSIX (Linux/MacOS): Makefile компилирует platform_posix.c
  */
-//#define ARHEOS_OS
+
+//=========================================================
+//#define SEFET_OS
 //=========================================================
 
 #include <stdint.h>
@@ -46,21 +48,24 @@
 #define BLINK_TICKS 40
 
 //Типы фиксации выделения
-typedef enum {
+typedef enum
+{
     SEL_NONE = 0,
     SEL_TRACKING,   //anchor зафиксирован, конец следует за курсором
-    SEL_LOCKED      // anchor и конец заморожены
+    SEL_LOCKED      //anchor и конец заморожены
 } sel_state_t;
 
 
-typedef struct {
+typedef struct
+{
     uint32_t line_no;
     char    *text;
     uint32_t len;
     uint32_t cap;
 } dirty_line_t;
 
-typedef struct {
+typedef struct
+{
     uint32_t line_no;
     char    *text;
     uint32_t len;
@@ -68,7 +73,8 @@ typedef struct {
     bool     valid;
 } cache_slot_t;
 
-typedef struct {
+typedef struct
+{
     uint32_t *line_offset;
     uint32_t  line_cap;
     uint32_t  line_count;
@@ -84,7 +90,8 @@ typedef struct {
     uint32_t  mem_bytes;   //приблизительный размер снапшота
 } editor_snapshot_t;
 
-typedef struct {
+typedef struct
+{
     int      fd;
     char     filename[128];
     uint32_t file_size;
